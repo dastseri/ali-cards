@@ -81,7 +81,7 @@
   .mini-qr img{width:86px;height:86px;display:block}
   .wallet-qr-row p{margin:0;color:#D6E2F0;font-size:13px;line-height:1.55;align-self:center}
   .wallet-qr-row p strong{color:#fff;display:block;font-size:14px;margin-bottom:2px}
-  .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
   .qa{
     background:var(--surface);border:1px solid var(--line);border-radius:20px;text-decoration:none;color:var(--ink);
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:13px 4px 11px;
@@ -217,13 +217,17 @@
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
       Website
     </a>
+    <a class="qa" href="https://www.linkedin.com/in/alirahmati-ca" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg></span>
+      LinkedIn
+    </a>
   </nav>
 
   <button class="save" id="saveBtn" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
     Save to Contacts
   </button>
-  <p class="save-sub">Downloads a contact file (.vcf) — open it once and Ali is saved in your phone, with Neptrex, phone, email &amp; website.</p>
+  <p class="save-sub">Downloads a contact file (.vcf) — open it once and Ali is saved in your phone, with Neptrex, phone, email, website &amp; LinkedIn.</p>
 
   <button class="share" id="shareBtn" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>
@@ -236,6 +240,7 @@
     <p class="sub">In person, just show this screen. The other person scans it with their camera — no app, no typing.</p>
     <div class="seg" role="tablist" aria-label="QR code type">
       <button type="button" role="tab" aria-selected="true" data-qr="contact">Contact</button>
+      <button type="button" role="tab" aria-selected="false" data-qr="linkedin">LinkedIn</button>
       <button type="button" role="tab" aria-selected="false" data-qr="website">Website</button>
     </div>
     <div class="bigqr"><div class="bigqr-box"><img id="bigQrImg" src="assets/qr-contact.png" alt="QR code — scan to save Ali Rahmati's contact"></div></div>
@@ -259,6 +264,11 @@
       <a class="row" href="https://neptrex.com" target="_blank" rel="noopener">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
         <span class="meta"><span class="label">Website</span><span class="value">neptrex.com</span></span>
+        <span class="chev">›</span>
+      </a>
+      <a class="row" href="https://www.linkedin.com/in/alirahmati-ca" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg></span>
+        <span class="meta"><span class="label">LinkedIn</span><span class="value">linkedin.com/in/alirahmati-ca</span></span>
         <span class="chev">›</span>
       </a>
     </div>
@@ -293,10 +303,11 @@
 
 <script>
 (function(){
-  var VCARD = 'BEGIN:VCARD\r\nVERSION:3.0\r\nN:Rahmati;Ali;;;\r\nFN:Ali Rahmati\r\nORG:Neptrex Inc.\r\nTITLE:Owner\r\nTEL;TYPE=CELL,VOICE:+14169515624\r\nEMAIL;TYPE=WORK:info@neptrex.com\r\nURL:https://neptrex.com\r\nADR;TYPE=WORK:;;Greater Toronto Area;Ontario;;Canada\r\nNOTE:Owner, Neptrex Inc. — petroleum and energy products\r\nEND:VCARD'.replace(/\n/g, '\r\n');
+  var VCARD = 'BEGIN:VCARD\r\nVERSION:3.0\r\nN:Rahmati;Ali;;;\r\nFN:Ali Rahmati\r\nORG:Neptrex Inc.\r\nTITLE:Owner\r\nTEL;TYPE=CELL,VOICE:+14169515624\r\nEMAIL;TYPE=WORK:info@neptrex.com\r\nURL:https://neptrex.com\r\nURL;TYPE=LinkedIn:https://www.linkedin.com/in/alirahmati-ca\r\nADR;TYPE=WORK:;;Greater Toronto Area;Ontario;;Canada\r\nNOTE:Owner, Neptrex Inc. — petroleum and energy products\r\nEND:VCARD'.replace(/\n/g, '\r\n');
 
   var TARGETS = {
     contact:  { src: 'assets/qr-contact.png', alt: 'QR code — scan to save Ali Rahmati\u2019s contact', caption: '<strong>Contact QR</strong> — scanning it offers to save Ali\u2019s contact directly.' },
+    linkedin: { src: 'assets/qr-linkedin.png', alt: 'QR code — scan to open Ali Rahmati on LinkedIn', caption: '<strong>LinkedIn QR</strong> — scanning it opens linkedin.com/in/alirahmati-ca.' },
     website:  { src: 'assets/qr-website.png', alt: 'QR code — scan to open neptrex.com', caption: '<strong>Website QR</strong> — scanning it opens neptrex.com.' }
   };
 
